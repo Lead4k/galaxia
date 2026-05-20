@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Galáxia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">GALAXY SPACE</div>
+
+        <div class="menu">
+            <a href="#">News</a>
+            <a href="#">Planetas</a>
+            <a href="#">Universo</a>
+            <a href="#">Buracos Negros</a>
+            <a href="/logout">Sair</a>
+        </div>
+    </div>
+
+    <h1 class="titulo">
+        Bem-vindo {{ nome }} ao Universo 🚀
+    </h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa">
+            <div class="info">PLANETAS</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564">
+            <div class="info">DEEP SPACE</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031">
+            <div class="info">GALÁXIAS</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a">
+            <div class="info">BURACOS NEGROS</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1447433819943-74a20887a5d1">
+            <div class="info">NEBULOSAS</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca">
+            <div class="info">ESTRELAS</div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

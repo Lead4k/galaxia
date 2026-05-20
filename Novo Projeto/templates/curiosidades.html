@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>NASA Space</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <div class="navbar">
+        NASA GALAXY • {{ nome }}
+        <a href="/logout">Sair</a>
+    </div>
+
+    <!-- PLANETA 3D -->
+    <div class="planet"></div>
+
+    <!-- ORBITA -->
+    <div class="orbit">
+        <div class="moon"></div>
+    </div>
+
+    <!-- NAVE -->
+    <div class="ship">🚀</div>
+
+    <div class="conteudo">
+
+        <h1>Curiosidades do Universo</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🌌 Via Láctea</h3>
+                <p>Possui mais de 100 bilhões de estrelas.</p>
+            </div>
+
+            <div class="card">
+                <h3>🕳️ Buraco Negro</h3>
+                <p>A gravidade é tão forte que nem a luz escapa.</p>
+            </div>
+
+            <div class="card">
+                <h3>🪐 Saturno</h3>
+                <p>Poderia flutuar na água por ser menos denso.</p>
+            </div>
+
+            <div class="card">
+                <h3>⭐ Estrelas de Nêutrons</h3>
+                <p>Uma colher pesa bilhões de toneladas.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='space.js') }}"></script>
+
+</body>
+
+</html>
