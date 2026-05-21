@@ -2,35 +2,47 @@ from flask import Flask, render_template, request, redirect, session
 import sqlite3
 
 app = Flask(__name__)
-app.secret_key = "galaxy_nasa"
+app.secret_key = "segredo"
 
-# ================= DATABASE =================
+
+# ================= BANCO =================
 
 def conectar():
-    return sqlite3.connect("database.db")
+    conn = sqlite3.connect("database.db")
+    conn.row_factory = sqlite3.Row
+    return conn
 
-def criar_db():
-    conn = conectar()
-    conn.execute("""
-    CREATE TABLE IF NOT EXISTS usuarios(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nome TEXT,
-        email TEXT,
-        senha TEXT
-    )
-    """)
-    conn.close()
 
-criar_db()
+def criar_tabela():
+
+    with conectar() as conn:
+
+        conn.execute("""
+
+        CREATE TABLE IF NOT EXISTS usuarios(
+
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT,
+            email TEXT UNIQUE,
+            senha TEXT
+
+        )
+
+        """)
+
+criar_tabela()
+
+
+# ================= INDEX =================
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
 
 # ================= LOGIN =================
 
-@app.route("/")
-def home():
-    return redirect("/login")
-
-
-@app.route("/login", methods=["GET","POST"])
+@app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
@@ -38,15 +50,17 @@ def login():
         email = request.form["email"]
         senha = request.form["senha"]
 
-        conn = conectar()
-        user = conn.execute(
-            "SELECT * FROM usuarios WHERE email=? AND senha=?",
-            (email,senha)
-        ).fetchone()
-        conn.close()
+        with conectar() as conn:
 
-        if user:
-            session["usuario"] = user[1]
+            usuario = conn.execute(
+                "SELECT * FROM usuarios WHERE email=? AND senha=?",
+                (email, senha)
+            ).fetchone()
+
+        if usuario:
+
+            session["usuario"] = usuario["nome"]
+
             return redirect("/curiosidades")
 
     return render_template("login.html")
@@ -54,29 +68,30 @@ def login():
 
 # ================= CADASTRO =================
 
-@app.route("/cadastro", methods=["GET","POST"])
+@app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
 
     if request.method == "POST":
 
-        nome=request.form["nome"]
-        email=request.form["email"]
-        senha=request.form["senha"]
+        nome = request.form["nome"]
+        email = request.form["email"]
+        senha = request.form["senha"]
 
-        conn = conectar()
-        conn.execute(
-            "INSERT INTO usuarios(nome,email,senha) VALUES(?,?,?)",
-            (nome,email,senha)
-        )
-        conn.commit()
-        conn.close()
+        with conectar() as conn:
 
-        return redirect("/login")
+            conn.execute(
+                "INSERT INTO usuarios(nome,email,senha) VALUES(?,?,?)",
+                (nome, email, senha)
+            )
+
+        session["usuario"] = nome
+
+        return redirect("/curiosidades")
 
     return render_template("cadastro.html")
 
 
-# ================= CURIOSIDADES NASA =================
+# ================= CURIOSIDADES =================
 
 @app.route("/curiosidades")
 def curiosidades():
@@ -90,10 +105,14 @@ def curiosidades():
     )
 
 
+# ================= LOGOUT =================
+
 @app.route("/logout")
 def logout():
+
     session.clear()
-    return redirect("/login")
+
+    return redirect("/")
 
 
 app.run(debug=True)

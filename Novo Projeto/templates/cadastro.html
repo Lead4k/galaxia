@@ -1,15 +1,52 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html lang="pt-br">
 
-<div class="form-box">
+<head>
 
-    <h2>Criar Conta</h2>
+    <meta charset="UTF-8">
 
-    <form method="POST">
-        <input name="nome" placeholder="Nome">
-        <input name="email" placeholder="Email">
-        <input name="senha" type="password" placeholder="Senha">
+    <title>Cadastro</title>
 
-        <button class="btn">Cadastrar</button>
-    </form>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-</div>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            🚀 GALAXY SPACE
+        </div>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2>Criar Conta</h2>
+
+        <form method="POST">
+
+            <input name="nome" placeholder="Nome">
+
+            <input type="email" name="email" placeholder="Email">
+
+            <input type="password" name="senha" placeholder="Senha">
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/login">
+            Já tenho conta
+        </a>
+
+    </div>
+
+</body>
+
+</html>

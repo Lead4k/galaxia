@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 
 <head>
 
-    <title>NASA Space</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curiosidades Espaciais</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
@@ -11,55 +15,145 @@
 
 <body>
 
-    <canvas id="stars"></canvas>
+    <!-- NAVBAR -->
 
     <div class="navbar">
-        NASA GALAXY • {{ nome }}
-        <a href="/logout">Sair</a>
-    </div>
 
-    <!-- PLANETA 3D -->
-    <div class="planet"></div>
+        <div class="logo">
+            🚀 GALAXY SPACE
+        </div>
 
-    <!-- ORBITA -->
-    <div class="orbit">
-        <div class="moon"></div>
-    </div>
+        <div class="menu">
 
-    <!-- NAVE -->
-    <div class="ship">🚀</div>
-
-    <div class="conteudo">
-
-        <h1>Curiosidades do Universo</h1>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>🌌 Via Láctea</h3>
-                <p>Possui mais de 100 bilhões de estrelas.</p>
-            </div>
-
-            <div class="card">
-                <h3>🕳️ Buraco Negro</h3>
-                <p>A gravidade é tão forte que nem a luz escapa.</p>
-            </div>
-
-            <div class="card">
-                <h3>🪐 Saturno</h3>
-                <p>Poderia flutuar na água por ser menos denso.</p>
-            </div>
-
-            <div class="card">
-                <h3>⭐ Estrelas de Nêutrons</h3>
-                <p>Uma colher pesa bilhões de toneladas.</p>
-            </div>
+            <a href="/">Início</a>
+            <a href="/logout">Sair</a>
 
         </div>
 
     </div>
 
-    <script src="{{ url_for('static', filename='space.js') }}"></script>
+    <!-- PLANETAS -->
+
+    <div class="planeta"></div>
+
+    <div class="saturno"></div>
+
+    <div class="nave">
+        🛰️
+    </div>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            Bem-vindo, {{ nome }}
+        </h1>
+
+        <p>
+            Explore os maiores mistérios do universo.
+        </p>
+
+    </div>
+
+    <!-- CURIOSIDADES -->
+
+    <div class="cards">
+
+        <!-- EXISTENTES -->
+
+        <div class="card">
+            <h3>🌍 Terra</h3>
+            <p>A Terra gira a aproximadamente 1670 km/h em torno do próprio eixo.</p>
+        </div>
+
+        <div class="card">
+            <h3>☀️ Sol</h3>
+            <p>O Sol representa cerca de 99,86% de toda a massa do Sistema Solar.</p>
+        </div>
+
+        <div class="card">
+            <h3>🪐 Saturno</h3>
+            <p>Saturno possui mais de 140 luas conhecidas.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌌 Via Láctea</h3>
+            <p>Nossa galáxia possui mais de 100 bilhões de estrelas.</p>
+        </div>
+
+        <div class="card">
+            <h3>🕳️ Buraco Negro</h3>
+            <p>Buracos negros possuem gravidade tão forte que nem a luz escapa.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 NASA</h3>
+            <p>A NASA foi fundada em 1958 durante a corrida espacial.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌕 Lua</h3>
+            <p>A Lua se afasta da Terra cerca de 3,8 cm por ano.</p>
+        </div>
+
+        <div class="card">
+            <h3>🪐 Júpiter</h3>
+            <p>Mais de 1300 planetas Terra cabem dentro de Júpiter.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌠 Estrelas</h3>
+            <p>Algumas estrelas que vemos já morreram há milhões de anos.</p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍🚀 Apollo 11</h3>
+            <p>A missão Apollo 11 levou o primeiro homem à Lua em 1969.</p>
+        </div>
+
+        <div class="card">
+            <h3>🛰️ James Webb</h3>
+            <p>O telescópio James Webb observa galáxias extremamente antigas.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌡️ Vênus</h3>
+            <p>Vênus é mais quente que Mercúrio mesmo estando mais longe do Sol.</p>
+        </div>
+
+        <!-- 🔥 NOVOS: ARTEMIS + NASA -->
+
+        <div class="card">
+            <h3>🌕 Programa Artemis</h3>
+            <p>
+                O programa Artemis da NASA vai levar humanos de volta à Lua,
+                incluindo a primeira mulher e a primeira pessoa negra na superfície lunar.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Artemis III</h3>
+            <p>
+                A missão Artemis III marcará o retorno dos humanos à Lua após mais de 50 anos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🛰️ NASA Moderna</h3>
+            <p>
+                A NASA trabalha hoje com empresas privadas como SpaceX para explorar o espaço profundo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌌 Nome Artemis</h3>
+            <p>
+                Artemis é irmã de Apolo na mitologia grega, referência direta ao antigo programa Apollo.
+            </p>
+        </div>
+
+    </div>
 
 </body>
 

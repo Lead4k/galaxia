@@ -1,8 +1,58 @@
-<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html lang="pt-br">
 
-<div class="container">
-    <h1>🌌 Bem-vindo à Galáxia</h1>
+<head>
 
-    <a href="/login">Login</a>
-    <a href="/cadastro">Cadastro</a>
-</div>
+    <meta charset="UTF-8">
+
+    <title>Galaxy Space</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            🚀 GALAXY SPACE
+        </div>
+
+        <div class="menu">
+
+            <a href="/login">Login</a>
+            <a href="/cadastro">Cadastro</a>
+
+        </div>
+
+    </div>
+
+    <div class="hero">
+
+        <h1>
+            Explore o Universo
+        </h1>
+
+        <p>
+            Descubra planetas, estrelas, galáxias
+            e curiosidades incríveis do espaço.
+        </p>
+
+        <div class="botoes">
+
+            <a href="/login">
+                <button>Entrar</button>
+            </a>
+
+            <a href="/cadastro">
+                <button>Cadastrar</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
